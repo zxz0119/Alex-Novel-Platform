@@ -132,14 +132,15 @@ async function handleExport(format: string) {
     // 创建下载链接
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
+    const filename = `novel-${props.slug}.${format}`
     a.href = url
-    a.download = `novel-${props.slug}.${format}`
+    a.download = filename
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
     
-    message.success(`导出 ${format} 格式成功！`)
+    message.info(`已开始下载：${filename}，请在浏览器下载列表中查看保存位置`)
   } catch (error) {
     console.error('导出失败:', error)
     message.error('导出失败，请稍后重试')
